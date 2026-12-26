@@ -19,6 +19,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 - `src/build_possessions.py` – runs that on every ACC game and builds the possession table
 - `src/net_ratings.py` – net rating per 100 possessions in the four star on/off situations
 - `src/rankings.py` – ranks teams on resilience / punish / star dependence, adjusted for sample size
+- `src/charts.py` – presentation charts in `outputs/charts/`
 - `data/raw/` – per-game raw CSVs (committed)
 - `data/cache/` – full-season source files, ~100 MB, re-downloaded on demand (git-ignored)
 - `data/processed/` – cleaned/derived tables (later steps)
@@ -107,3 +108,14 @@ both-stars-on net rating and shrunk toward the league average based on sample si
 
 Even the clearest team results are only about 25-35% signal by the shrinkage weights; treat team
 rankings as suggestive and the league-wide effect as the main finding.
+
+## Step 6: charts
+![League-wide star edge](outputs/charts/1_league_star_edge.png)
+![Team grid](outputs/charts/2_team_grid.png)
+![Star dependence](outputs/charts/3_star_dependence.png)
+![Star dependence vs winning](outputs/charts/4_dependence_vs_wins.png)
+
+Context for the headline number: teams average about 9.5 possessions per game in the
+"our star off, theirs on" situation, so the ~7 per 100 gap is worth roughly 0.7 points per game.
+Lineups in that situation also have slightly fewer of the other starters on the floor
+(2.4 of 4 for us vs. 2.6 for them), so part of the gap is bench vs. starters, not only the stars.
