@@ -71,7 +71,7 @@ def league_chart():
     ax.set_ylabel("Net rating per 100 possessions")
     ax.grid(axis="y", color=GRID, zorder=0)
     ax.spines["bottom"].set_visible(False)
-    ax.set_title("Having the star edge is worth about 7 points per 100 possessions", pad=28)
+    ax.set_title("Net rating per 100 possessions by star on/off situation", pad=28)
     finish(fig, ax, OUT / "1_league_star_edge.png",
            "All 18 ACC teams pooled, games where both stars played. Whiskers: 95% margin of error.")
 
@@ -105,8 +105,8 @@ def team_grid():
     ax.grid(which="minor", color="white", linewidth=2)
     ax.tick_params(which="minor", length=0)
     ax.set_title("Net rating per 100 possessions in each star situation", pad=62)
-    ax.text(0, 1.062, "Teams sorted by overall net rating. Blue = outscored opponents, red = outscored by opponents.\n"
-            "Faded = under 100 possessions (very noisy). Most cells have margins of ±20-40.",
+    ax.text(0, 1.062, "Teams sorted by overall net rating. Blue = positive net rating, red = negative.\n"
+            "Faded = under 100 possessions. Margins of error: outputs/star_net_ratings_2026.csv.",
             transform=ax.transAxes, color=TEXT_2, fontsize=9.5, va="bottom")
     finish(fig, ax, OUT / "2_team_grid.png")
 
@@ -129,9 +129,9 @@ def dependence_chart():
     ax.set_xlabel("Net rating with star ON minus star OFF (per 100 possessions)")
     ax.text(avg + 1, len(r) - 0.4, f"league avg {avg:+.1f}", color=BLUE_DARK, fontsize=9)
     ax.legend(loc="lower right", frameon=False, fontsize=9.5)
-    ax.set_title("How much does each team depend on its star?", pad=40)
-    ax.text(0, 1.02, "Right = team does much better with its star on the floor. Adjusted values pull noisy\n"
-            "estimates toward the league average. * = close call between #1 and #2 player.",
+    ax.set_title("Star dependence by team: net rating with star ON minus star OFF", pad=40)
+    ax.text(0, 1.02, "Gray: raw estimate with 95% margin of error. Blue: shrinkage-adjusted estimate.\n"
+            "Dashed line: league average. * = #1 and #2 player within 2 points created per game.",
             transform=ax.transAxes, color=TEXT_2, fontsize=10, va="bottom")
     finish(fig, ax, OUT / "3_star_dependence.png")
 
@@ -157,10 +157,9 @@ def scatter_chart():
     ax.set_xlabel("ACC regular-season win %")
     ax.set_ylabel("Star dependence, adjusted (per 100 poss.)")
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(decimals=0))
-    ax.set_title("Star dependence vs. winning", pad=24)
+    ax.set_title("Adjusted star dependence vs. ACC regular-season win %", pad=24)
     finish(fig, ax, OUT / "4_dependence_vs_wins.png",
-           f"Correlation r = {corr:+.2f} across 18 teams: a weak link that could easily be chance. "
-           "Higher = more dependent on the star.")
+           f"18 teams. Pearson correlation r = {corr:+.2f}.")
     return corr
 
 
