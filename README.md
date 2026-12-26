@@ -17,6 +17,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 - `src/top_players.py` – picks each ACC team's top player by Points Created per game
 - `src/lineups.py` – rebuilds the 5 players on the floor for every play of a game
 - `src/build_possessions.py` – runs that on every ACC game and builds the possession table
+- `src/net_ratings.py` – net rating per 100 possessions in the four star on/off situations
 - `data/raw/` – per-game raw CSVs (committed)
 - `data/cache/` – full-season source files, ~100 MB, re-downloaded on demand (git-ignored)
 - `data/processed/` – cleaned/derived tables (later steps)
@@ -60,3 +61,28 @@ Rules:
 Checks (`outputs/lineup_quality_2026.csv`): every player's tracked minutes within 2 of the box
 score in every game; play-by-play points match the final score in all 352 team-games;
 possession counts within 0.5 on average of the box-score estimate.
+
+## Step 4: net ratings in the four star situations
+Net rating = points scored per 100 of our possessions minus points allowed per 100 of theirs.
+Main analysis uses games where both stars played (so "off" means resting); `± margin` is an
+approximate 95% margin of error. Possessions with unknown lineups are excluded.
+
+League-wide (all 18 teams pooled):
+
+| Situation | Net per 100 | ± margin | Possessions |
+|---|---|---|---|
+| Both stars ON | 0.0 | 2.8 | 13,744 |
+| Our star ON / theirs OFF | **+6.9** | 6.1 | 2,973 |
+| Our star OFF / theirs ON | **-6.9** | 6.1 | 2,925 |
+| Both stars OFF | 0.0 | 9.3 | 1,248 |
+
+(The pooled boxes mirror each other by construction: each "advantage" possession for one team
+is an "exposed" possession for its opponent.)
+
+Having the star edge is worth about 7 points per 100 possessions. By team, most boxes are too
+small to separate from luck; the clearest results are Boston College (-38.1 ± 31.6) and
+Syracuse (-28.6 ± 24.4) when exposed, and Duke (+44.9 ± 24.2) with the advantage.
+
+Files: `outputs/star_net_ratings_summary_2026.csv` (one row per team),
+`outputs/star_net_ratings_2026.csv` (every team x situation with ratings and possessions),
+`outputs/star_out_for_game_2026.csv` (games where a team's star didn't play).
