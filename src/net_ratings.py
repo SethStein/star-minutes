@@ -21,7 +21,9 @@ Main table: only games in which BOTH teams' stars played ("star off" = resting).
 Separate table: games where a team's own star did not play at all.
 Possessions with an unknown lineup are excluded. Includes the ACC Tournament.
 
-Usage: python src/net_ratings.py [--star-rank 2]   (2 = use each team's #2 player instead)
+Usage: python src/net_ratings.py
+       python src/net_ratings.py --use-2nd-player Clemson Pittsburgh Virginia   (robustness check)
+       python src/net_ratings.py --regular-season-only                           (robustness check)
 Writes outputs/star_net_ratings_2026.csv          (long: one row per team x box)
        outputs/star_net_ratings_summary_2026.csv  (wide: one row per team)
        outputs/star_out_for_game_2026.csv         (games where our star didn't play)
@@ -40,20 +42,27 @@ BOX_LABEL = {"both_on": "both stars ON", "advantage": "ours ON / theirs OFF",
              "exposed": "ours OFF / theirs ON", "both_off": "both stars OFF"}
 
 
-def team_view(poss: pd.DataFrame, rank: int) -> pd.DataFrame:
-    """Two rows per possession: one for the offense (points for), one for the defense (points against)."""
-    s = f"star{rank}"
+def team_view(poss: pd.DataFrame, rank_of: dict | None = None) -> pd.DataFrame:
+    """Two rows per possession: one for the offense (points for), one for the defense (points against).
+
+    rank_of: team_id -> 1 or 2, which player counts as that team's star (default 1 for every team).
+    """
+    rank_of = rank_of or {}
+    off_r = poss.offense_team_id.map(lambda t: rank_of.get(t, 1))
+    def_r = poss.defense_team_id.map(lambda t: rank_of.get(t, 1))
+
+    def pick(side, ranks, field):
+        return np.where(ranks == 2, poss[f"{side}_star2_{field}"], poss[f"{side}_star1_{field}"]).astype(bool)
+
+    off_on, off_pl = pick("off", off_r, "on"), pick("off", off_r, "played_game")
+    def_on, def_pl = pick("def", def_r, "on"), pick("def", def_r, "played_game")
     off = pd.DataFrame({
-        "game_id": poss.game_id, "team_id": poss.offense_team_id, "side": "offense",
-        "points": poss.points,
-        "our_on": poss[f"off_{s}_on"], "their_on": poss[f"def_{s}_on"],
-        "our_played": poss[f"off_{s}_played_game"], "their_played": poss[f"def_{s}_played_game"],
+        "game_id": poss.game_id, "team_id": poss.offense_team_id, "side": "offense", "points": poss.points,
+        "our_on": off_on, "their_on": def_on, "our_played": off_pl, "their_played": def_pl,
     })
     deff = pd.DataFrame({
-        "game_id": poss.game_id, "team_id": poss.defense_team_id, "side": "defense",
-        "points": poss.points,
-        "our_on": poss[f"def_{s}_on"], "their_on": poss[f"off_{s}_on"],
-        "our_played": poss[f"def_{s}_played_game"], "their_played": poss[f"off_{s}_played_game"],
+        "game_id": poss.game_id, "team_id": poss.defense_team_id, "side": "defense", "points": poss.points,
+        "our_on": def_on, "their_on": off_on, "our_played": def_pl, "their_played": off_pl,
     })
     v = pd.concat([off, deff], ignore_index=True)
     v["box"] = np.select(
@@ -77,20 +86,32 @@ def rate(group: pd.DataFrame) -> pd.Series:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--star-rank", type=int, default=1, choices=[1, 2])
-    rank = ap.parse_args().star_rank
-    suffix = "" if rank == 1 else "_using_2nd_player"
+    ap.add_argument("--use-2nd-player", nargs="*", default=[], metavar="TEAM",
+                    help="teams whose #2 player counts as the star, e.g. Clemson Pittsburgh Virginia")
+    ap.add_argument("--regular-season-only", action="store_true", help="drop ACC Tournament games")
+    args = ap.parse_args()
+    suffix = ""
+    if args.use_2nd_player:
+        suffix += "_2nd_player_" + "_".join(t.replace(" ", "") for t in args.use_2nd_player)
+    if args.regular_season_only:
+        suffix += "_regular_season"
 
     poss = pd.read_csv(ROOT / "data" / "processed" / f"acc_possessions_{SEASON}.csv")
     poss = poss[poss.lineup_known]
+    if args.regular_season_only:
+        poss = poss[~poss.is_acc_tournament]
     top = pd.read_csv(ROOT / "outputs" / f"acc_top_players_{SEASON}.csv")
-    top = top[top.team_rank == rank]
     box = pd.read_parquet(ROOT / "data" / "cache" / f"player_box_{SEASON}.parquet",
                           columns=["team_location", "team_id"]).dropna().drop_duplicates()
     team_id = dict(zip(box.team_location, box.team_id.astype(int)))
+    unknown = set(args.use_2nd_player) - set(team_id)
+    if unknown:
+        raise SystemExit(f"unknown team(s): {unknown}")
+    rank_of = {team_id[t]: 2 for t in args.use_2nd_player}
+    top = top[top.team_rank == top.team_location.map(lambda t: rank_of.get(team_id[t], 1))]
     names = {team_id[t]: (t, p) for t, p in zip(top.team_location, top.athlete_display_name)}
 
-    v = team_view(poss, rank)
+    v = team_view(poss, rank_of)
     v["team"] = v.team_id.map(lambda t: names[t][0])
     v["star"] = v.team_id.map(lambda t: names[t][1])
 
@@ -127,7 +148,8 @@ def main():
         out.to_csv(ROOT / "outputs" / f"star_out_for_game_{SEASON}{suffix}.csv", index=False)
 
     # ---- print ----
-    label = "#1 (top player)" if rank == 1 else "#2 player"
+    label = "top player" + (f" (#2 player for {', '.join(args.use_2nd_player)})" if args.use_2nd_player else "")
+    label += ", regular season only" if args.regular_season_only else ""
     print(f"Star = each team's {label}. Games where both stars played. Net per 100 poss "
           f"(± ~95% margin) [our possessions].\n")
     pd.set_option("display.width", 250)

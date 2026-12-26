@@ -18,6 +18,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 - `src/lineups.py` – rebuilds the 5 players on the floor for every play of a game
 - `src/build_possessions.py` – runs that on every ACC game and builds the possession table
 - `src/net_ratings.py` – net rating per 100 possessions in the four star on/off situations
+- `src/rankings.py` – ranks teams on resilience / punish / star dependence, adjusted for sample size
 - `data/raw/` – per-game raw CSVs (committed)
 - `data/cache/` – full-season source files, ~100 MB, re-downloaded on demand (git-ignored)
 - `data/processed/` – cleaned/derived tables (later steps)
@@ -86,3 +87,23 @@ Syracuse (-28.6 ± 24.4) when exposed, and Duke (+44.9 ± 24.2) with the advanta
 Files: `outputs/star_net_ratings_summary_2026.csv` (one row per team),
 `outputs/star_net_ratings_2026.csv` (every team x situation with ratings and possessions),
 `outputs/star_out_for_game_2026.csv` (games where a team's star didn't play).
+
+## Step 5: robustness checks and rankings
+**Checks** (`python src/net_ratings.py --use-2nd-player Clemson Pittsburgh Virginia` and
+`--regular-season-only`):
+- League-wide star edge: +6.9 (base), +4.1 using the #2 player for the three close-call teams,
+  +8.0 regular season only (margins about ±6). The effect is consistently positive but modest.
+- For Clemson, Pittsburgh and Virginia, team-level results change a lot with the star choice
+  (e.g. Pittsburgh's advantage net goes from +5.4 to -25.0), so they're marked * in the rankings.
+- Dropping the ACC Tournament moves team numbers only a few points, well within their margins.
+
+**Rankings** (`outputs/star_rankings_2026.csv`), each measured against the team's own
+both-stars-on net rating and shrunk toward the league average based on sample size:
+- *Resilience* (exposed minus both-on): least resilient are Stanford, Syracuse and Boston College;
+  most resilient are Notre Dame, Georgia Tech and Louisville.
+- *Star dependence* (star on minus off): most dependent are Stanford, Syracuse and Wake Forest;
+  least are Notre Dame, Georgia Tech and Louisville.
+- *Punish* (advantage minus both-on): no real team-to-team differences detected, so no ranking.
+
+Even the clearest team results are only about 25-35% signal by the shrinkage weights; treat team
+rankings as suggestive and the league-wide effect as the main finding.
