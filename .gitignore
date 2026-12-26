@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+# full-season source files (100+ MB) - re-downloadable, not committed
+data/cache/
