@@ -15,6 +15,8 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 - `src/fetch_game.py` – pulls one ACC conference game (play-by-play + box score) into `data/raw/`
 - `src/check_lineups.py` – tracks the 5 players on the floor per team and validates it
 - `src/top_players.py` – picks each ACC team's top player by Points Created per game
+- `src/lineups.py` – rebuilds the 5 players on the floor for every play of a game
+- `src/build_possessions.py` – runs that on every ACC game and builds the possession table
 - `data/raw/` – per-game raw CSVs (committed)
 - `data/cache/` – full-season source files, ~100 MB, re-downloaded on demand (git-ignored)
 - `data/processed/` – cleaned/derived tables (later steps)
@@ -41,3 +43,20 @@ directly and ESPN's bot filter returns empty pages to it.
 
 Results: `outputs/acc_top_players_2026.csv` (#1 and #2 per team). Close calls (gap < 2 PC/g):
 Clemson, Pittsburgh, Virginia, so the #2 player is kept to test whether results depend on the choice.
+
+## Step 3: lineups and possessions for every ACC game
+`data/processed/acc_possessions_2026.csv`: one row per possession (23,859) across all 176 ACC
+games (162 regular season + 14 ACC Tournament; the ACC played an 18-game schedule in 2025-26).
+Each row has the offense/defense team, points scored, and whether each team's #1 and #2
+player was on the floor and whether he played in that game at all.
+
+Rules:
+- Subs only happen with the clock stopped, so plays at a given clock time are credited to the
+  lineup before that stoppage's subs (free throws go to the lineup at the time of the foul).
+- Points go to the lineup on the floor when scored; a possession goes to the lineup when it ended.
+- If a team doesn't have exactly 5 players, the lineup is marked unknown and excluded
+  (11 possessions, 0.05%; mostly the scrambled final 36 s of Florida State @ Notre Dame).
+
+Checks (`outputs/lineup_quality_2026.csv`): every player's tracked minutes within 2 of the box
+score in every game; play-by-play points match the final score in all 352 team-games;
+possession counts within 0.5 on average of the box-score estimate.

@@ -1,0 +1,177 @@
+game_id,home,away,is_acc_tournament,plays,plays_lineup_unknown,sub_problems,players_minutes_off_gt2,max_minutes_diff,home_possessions,home_possessions_estimate,home_points_pbp,home_points_final,away_possessions,away_possessions_estimate,away_points_pbp,away_points_final
+401820634,California,Louisville,False,348,0,0,0,0.9,71,70.9,70,70,71,70.2,90,90
+401820635,Stanford,Notre Dame,False,312,0,0,0,1.3,59,57.3,40,40,58,58.2,47,47
+401820636,Duke,Georgia Tech,False,359,0,0,0,1.1,75,70.4,85,85,74,71.7,79,79
+401820637,Miami,Pittsburgh,False,321,0,0,0,0.8,67,64.4,76,76,66,66.5,69,69
+401820638,NC State,Wake Forest,False,338,0,0,0,1.7,72,71.5,70,70,72,70.7,57,57
+401820639,North Carolina,Florida State,False,342,0,0,0,1.1,67,68.8,79,79,68,69.2,66,66
+401820640,Syracuse,Clemson,False,301,0,0,0,0.8,68,65.6,61,61,68,66.3,64,64
+401820641,Virginia Tech,Virginia,False,487,0,0,0,1.0,95,94.0,95,95,95,95.6,85,85
+401820642,California,Notre Dame,False,312,0,0,0,0.8,64,63.3,72,72,63,61.4,71,71
+401820643,Stanford,Louisville,False,349,0,0,0,0.7,63,62.6,80,80,64,63.2,76,76
+401820644,Florida State,Duke,False,329,0,0,0,0.6,70,69.0,87,87,70,69.0,91,91
+401820645,Georgia Tech,Boston College,False,361,0,0,0,0.9,70,68.8,65,65,70,70.8,53,53
+401820646,NC State,Virginia,False,303,1,0,0,0.9,64,64.0,61,61,65,63.6,76,76
+401820647,Pittsburgh,Clemson,False,310,0,0,0,0.9,66,66.7,68,68,68,66.0,73,73
+401820648,SMU,North Carolina,False,302,0,0,0,0.8,70,68.0,97,97,69,69.4,83,83
+401820649,Wake Forest,Virginia Tech,False,347,0,0,0,0.8,74,72.0,81,81,73,75.0,78,78
+401820650,Louisville,Duke,False,343,0,0,0,0.8,75,74.3,73,73,74,73.3,84,84
+401820651,Boston College,NC State,False,290,0,0,0,1.0,61,60.7,71,71,60,59.3,79,79
+401820652,Clemson,SMU,False,331,0,0,0,0.6,65,64.6,74,74,66,64.8,70,70
+401820653,Georgia Tech,Syracuse,False,389,0,0,0,1.0,75,73.4,72,72,76,75.6,82,82
+401820654,Virginia,California,False,341,0,0,0,0.8,68,68.1,84,84,68,66.7,60,60
+401820655,Virginia Tech,Stanford,False,310,0,0,0,0.8,60,59.0,68,68,60,60.0,69,69
+401820656,Wake Forest,Miami,False,325,0,0,0,0.6,68,68.2,77,77,69,67.2,81,81
+401820657,Duke,SMU,False,309,0,0,0,0.7,69,67.9,82,82,70,70.0,75,75
+401820658,Florida State,NC State,False,368,0,0,0,1.2,75,75.8,69,69,76,77.1,113,113
+401820659,Louisville,Boston College,False,320,0,0,0,0.9,69,69.0,75,75,70,69.0,62,62
+401820660,Miami,Georgia Tech,False,360,0,0,0,0.9,74,72.1,91,91,73,74.9,81,81
+401820661,North Carolina,Wake Forest,False,334,0,0,0,0.8,70,69.2,87,87,72,71.8,84,84
+401820662,Notre Dame,Clemson,False,291,0,0,0,1.2,63,62.9,61,61,63,63.9,76,76
+401820663,Pittsburgh,Syracuse,False,296,0,0,0,0.9,66,66.8,72,72,65,64.9,83,83
+401820664,Virginia,Stanford,False,315,0,0,0,0.8,64,61.5,70,70,63,64.5,55,55
+401820665,Virginia Tech,California,False,334,0,0,0,1.3,68,65.6,78,78,67,66.2,75,75
+401820666,California,Duke,False,323,0,0,0,1.0,66,64.5,56,56,65,63.5,71,71
+401820667,Clemson,Boston College,False,316,0,0,0,0.7,65,64.1,74,74,66,65.7,50,50
+401820668,Georgia Tech,Pittsburgh,False,318,0,0,0,1.2,68,67.6,66,66,68,67.3,89,89
+401820669,Louisville,Virginia,False,360,0,0,0,1.0,65,65.9,70,70,67,64.8,79,79
+401820670,Notre Dame,Miami,False,321,0,0,0,1.3,68,66.9,69,69,68,67.2,81,81
+401820671,SMU,Virginia Tech,False,336,0,0,0,0.6,70,70.1,77,77,68,66.9,76,76
+401820672,Stanford,North Carolina,False,323,0,0,0,0.9,73,72.1,95,95,73,72.1,90,90
+401820673,Syracuse,Florida State,False,345,0,2,0,1.0,72,71.6,94,94,73,72.9,86,86
+401820674,Boston College,Syracuse,False,373,0,0,0,0.7,76,73.8,81,81,77,77.7,73,73
+401820675,California,North Carolina,False,333,0,0,0,0.7,71,70.0,84,84,72,69.3,78,78
+401820676,Clemson,Miami,False,288,0,0,0,1.1,65,63.4,69,69,65,65.2,59,59
+401820677,Florida State,Wake Forest,False,319,0,0,0,1.2,65,66.4,68,68,65,64.3,69,69
+401820678,NC State,Georgia Tech,False,362,0,0,0,1.0,74,73.0,74,74,74,73.3,78,78
+401820679,Pittsburgh,Louisville,False,288,0,0,0,0.9,65,64.0,59,59,65,65.6,100,100
+401820680,SMU,Virginia,False,307,0,0,0,0.8,62,63.2,68,68,62,60.3,72,72
+401820681,Stanford,Duke,False,314,0,0,0,1.2,63,63.4,50,50,62,61.3,80,80
+401820682,Virginia Tech,Notre Dame,False,334,0,0,0,0.8,70,70.1,89,89,70,70.2,76,76
+401820683,Wake Forest,SMU,False,349,0,0,0,1.1,74,74.9,79,79,74,74.9,91,91
+401820684,Boston College,Pittsburgh,False,317,0,0,0,1.6,65,63.7,65,65,64,62.5,62,62
+401820685,Clemson,NC State,False,330,0,0,0,1.5,72,72.6,76,76,71,69.0,80,80
+401820686,Miami,Florida State,False,316,2,1,0,1.5,68,68.6,63,63,67,68.6,65,65
+401820687,North Carolina,Notre Dame,False,338,0,0,0,1.2,69,69.1,91,91,70,67.7,69,69
+401820688,Syracuse,Virginia Tech,False,347,0,0,0,0.7,71,70.2,74,74,71,68.8,76,76
+401820689,Duke,Wake Forest,False,312,0,0,0,1.1,65,65.6,90,90,65,62.7,69,69
+401820690,Georgia Tech,Clemson,False,315,0,0,0,1.4,65,64.5,63,63,66,67.7,77,77
+401820691,Louisville,Virginia Tech,False,326,0,0,0,1.1,71,71.7,85,85,70,69.5,71,71
+401820692,Notre Dame,Boston College,False,325,0,0,0,1.0,64,63.7,68,68,65,63.2,64,64
+401820693,Pittsburgh,NC State,False,366,0,0,0,0.8,67,67.0,72,72,67,66.9,81,81
+401820694,SMU,Florida State,False,351,0,0,0,1.5,69,67.1,83,83,68,67.6,80,80
+401820695,Stanford,California,False,372,0,0,0,1.3,70,70.6,66,66,71,70.0,78,78
+401820696,Syracuse,Miami,False,294,0,0,0,0.9,70,68.6,76,76,69,68.6,85,85
+401820697,Virginia,North Carolina,False,327,0,0,0,0.7,68,67.8,80,80,68,66.7,85,85
+401820698,Duke,Louisville,False,313,0,0,0,0.7,65,65.9,83,83,65,62.7,52,52
+401820699,Virginia Tech,Georgia Tech,False,353,0,0,0,0.8,69,70.4,71,71,70,68.5,65,65
+401820700,Florida State,California,False,334,0,0,0,1.5,69,67.2,63,63,68,67.6,61,61
+401820701,Miami,Stanford,False,345,0,0,0,0.9,66,64.6,79,79,66,67.4,70,70
+401820702,NC State,Syracuse,False,340,0,0,0,1.4,70,68.9,88,88,69,70.0,68,68
+401820703,Notre Dame,Virginia,False,394,0,0,0,1.1,79,77.0,97,97,81,77.4,100,100
+401820704,Pittsburgh,Wake Forest,False,364,0,0,0,0.6,73,71.0,80,80,73,71.4,76,76
+401820705,Boston College,Virginia,False,328,0,0,0,0.9,66,64.4,66,66,67,64.9,73,73
+401820706,Syracuse,Notre Dame,False,299,0,0,0,1.0,68,65.2,86,86,68,67.8,72,72
+401820707,Clemson,Pittsburgh,False,284,0,0,0,1.3,58,55.8,63,63,58,55.8,52,52
+401820708,Florida State,Stanford,False,316,0,0,0,1.3,67,68.8,88,88,66,68.0,80,80
+401820709,Georgia Tech,North Carolina,False,322,0,0,0,1.2,70,70.5,75,75,70,72.3,91,91
+401820710,Louisville,SMU,False,331,0,0,0,0.6,74,75.1,88,88,73,73.0,74,74
+401820711,Miami,California,False,330,0,0,0,0.8,67,65.5,85,85,69,67.1,86,86
+401820712,Virginia Tech,Duke,False,271,0,0,0,0.9,56,56.6,58,58,56,58.1,72,72
+401820713,Wake Forest,NC State,False,296,0,0,0,1.5,68,67.6,78,78,70,69.9,96,96
+401820714,North Carolina,Syracuse,False,359,0,0,0,1.1,72,70.4,87,87,72,72.4,77,77
+401820715,Duke,Boston College,False,281,0,0,0,0.9,63,60.8,67,67,62,61.0,49,49
+401820716,Virginia,Pittsburgh,False,296,0,0,0,1.1,60,60.0,67,67,59,60.3,47,47
+401820717,California,Georgia Tech,False,362,0,0,0,0.5,78,77.2,90,90,78,75.2,85,85
+401820718,Louisville,Notre Dame,False,346,0,0,0,1.3,68,68.9,76,76,70,68.2,65,65
+401820719,SMU,NC State,False,323,0,0,0,1.1,70,70.3,83,83,70,68.8,84,84
+401820720,Stanford,Clemson,False,299,0,0,0,0.9,62,61.0,64,64,61,61.7,66,66
+401820721,Boston College,Miami,False,323,0,0,0,0.8,70,69.4,68,68,70,69.0,74,74
+401820722,California,Clemson,False,279,0,0,0,1.2,65,64.6,55,55,65,63.4,77,77
+401820723,NC State,Virginia Tech,False,328,0,0,0,0.9,72,70.6,82,82,71,72.6,73,73
+401820724,North Carolina,Duke,False,277,0,0,0,1.3,64,64.2,71,71,63,62.6,68,68
+401820725,Notre Dame,Florida State,False,365,30,9,0,0.7,73,72.6,79,79,72,70.7,82,82
+401820726,Pittsburgh,SMU,False,311,0,0,0,0.9,68,66.4,67,67,66,64.5,86,86
+401820727,Stanford,Georgia Tech,False,344,0,0,0,1.2,72,70.4,95,95,72,73.5,72,72
+401820728,Virginia,Syracuse,False,296,0,0,0,1.1,62,62.2,72,72,62,61.1,59,59
+401820729,Wake Forest,Louisville,False,343,0,0,0,1.1,70,70.0,80,80,70,69.6,88,88
+401820730,Louisville,NC State,False,342,0,0,0,0.9,81,78.9,118,118,80,80.4,77,77
+401820731,Miami,North Carolina,False,325,0,0,0,0.7,69,68.1,75,75,68,69.4,66,66
+401820732,Boston College,Stanford,False,294,0,0,0,1.4,68,68.5,64,64,69,67.8,70,70
+401820733,Clemson,Virginia Tech,False,281,0,0,0,1.1,63,63.9,66,66,64,64.7,76,76
+401820734,Florida State,Virginia,False,339,0,0,0,0.8,68,68.7,58,58,68,66.5,61,61
+401820735,Georgia Tech,Wake Forest,False,310,0,0,0,0.6,66,65.0,67,67,65,64.7,83,83
+401820736,Pittsburgh,Duke,False,272,0,0,0,1.0,60,62.5,54,54,59,59.5,70,70
+401820737,SMU,Notre Dame,False,317,0,0,0,1.3,68,68.0,89,89,68,69.2,81,81
+401820738,Syracuse,California,False,438,0,0,0,1.3,92,88.5,107,107,91,90.0,100,100
+401820739,Boston College,California,False,290,0,0,0,1.0,65,64.0,75,75,64,64.0,86,86
+401820740,Duke,Clemson,False,290,0,0,0,0.8,61,61.6,67,67,61,61.4,54,54
+401820741,NC State,Miami,False,320,0,0,0,0.7,64,63.6,76,76,65,64.8,77,77
+401820742,North Carolina,Pittsburgh,False,275,0,0,0,0.8,64,65.5,79,79,63,64.5,65,65
+401820743,Notre Dame,Georgia Tech,False,304,0,0,0,1.0,69,67.4,89,89,71,69.2,74,74
+401820744,Syracuse,SMU,False,330,0,0,0,0.9,67,64.9,79,79,67,64.5,78,78
+401820745,Virginia Tech,Florida State,False,278,0,0,0,1.1,65,64.6,69,69,66,63.5,92,92
+401820746,Wake Forest,Stanford,False,300,0,0,0,0.8,63,62.1,68,68,62,62.2,63,63
+401820747,Duke,Syracuse,False,308,0,0,0,0.8,64,62.8,101,101,64,64.5,64,64
+401820748,Florida State,Boston College,False,332,0,0,0,1.1,66,64.4,80,80,67,67.7,72,72
+401820749,SMU,Louisville,False,331,0,0,0,0.8,77,75.3,95,95,77,76.6,85,85
+401820750,Georgia Tech,Virginia,False,375,0,0,1,2.0,77,78.4,68,68,77,78.7,94,94
+401820751,Miami,Virginia Tech,False,281,0,0,0,0.8,62,63.7,67,67,61,61.3,66,66
+401820752,NC State,North Carolina,False,324,0,0,0,1.1,65,63.0,82,82,65,64.2,58,58
+401820753,Wake Forest,Clemson,False,321,0,0,0,1.1,65,65.6,85,85,66,66.0,77,77
+401820754,California,Stanford,False,366,0,0,0,1.4,70,68.1,72,72,70,68.8,66,66
+401820755,Clemson,Florida State,False,283,0,0,0,1.2,60,60.6,65,65,60,58.0,70,70
+401820756,Louisville,Georgia Tech,False,312,0,0,0,1.1,74,72.8,87,87,73,73.3,70,70
+401820757,Pittsburgh,Notre Dame,False,324,0,0,0,1.5,64,60.9,73,73,64,63.2,68,68
+401820758,SMU,Boston College,False,340,0,0,0,0.7,67,64.0,94,94,66,65.8,70,70
+401820759,Syracuse,North Carolina,False,332,0,0,0,0.7,69,67.0,64,64,68,67.3,77,77
+401820760,Virginia,Miami,False,299,0,0,0,1.0,63,62.9,86,86,64,65.5,83,83
+401820761,Virginia Tech,Wake Forest,False,312,0,0,0,1.5,59,60.0,82,82,58,60.0,63,63
+401820762,North Carolina,Louisville,False,325,0,0,0,1.1,67,66.4,77,77,66,65.8,74,74
+401820763,Virginia,NC State,False,344,0,0,0,0.7,70,70.9,90,90,69,68.6,61,61
+401820764,Boston College,Wake Forest,False,312,0,0,0,1.1,64,62.7,68,68,64,63.5,67,67
+401820765,California,SMU,False,340,0,0,0,0.8,71,70.6,73,73,70,67.4,69,69
+401820766,Florida State,Miami,False,337,0,0,0,1.2,70,71.0,73,73,71,69.4,83,83
+401820767,Notre Dame,Duke,False,339,0,0,0,0.8,72,70.4,56,56,73,70.7,100,100
+401820768,Stanford,Pittsburgh,False,278,0,0,0,1.3,63,61.4,75,75,61,60.6,67,67
+401820769,California,Pittsburgh,False,301,0,0,0,0.9,65,66.1,56,56,66,67.0,72,72
+401820770,Clemson,Louisville,False,333,0,0,0,1.4,70,68.0,80,80,70,70.3,75,75
+401820771,Duke,Virginia,False,282,0,0,0,1.1,60,60.2,77,77,61,60.7,51,51
+401820772,Georgia Tech,Florida State,False,343,0,0,0,0.9,64,64.4,71,71,63,63.4,80,80
+401820773,Miami,Boston College,False,305,0,0,0,0.9,66,63.9,76,76,66,64.3,54,54
+401820774,North Carolina,Virginia Tech,False,311,0,0,0,1.3,68,67.2,89,89,68,69.8,82,82
+401820775,Notre Dame,NC State,False,344,0,0,0,0.9,74,70.3,96,96,72,70.7,90,90
+401820776,Stanford,SMU,False,316,0,0,0,1.1,64,63.1,95,95,64,63.8,75,75
+401820777,Wake Forest,Syracuse,False,284,0,0,0,0.7,63,64.6,88,88,64,64.5,83,83
+401820778,NC State,Duke,False,333,0,0,0,0.7,64,63.5,64,64,64,63.9,93,93
+401820779,North Carolina,Clemson,False,300,0,0,0,1.4,65,64.6,67,67,66,65.6,63,63
+401820780,Georgia Tech,California,False,346,0,0,0,0.6,76,74.6,65,65,75,74.2,76,76
+401820781,Louisville,Syracuse,False,305,0,0,0,0.8,68,67.8,77,77,67,66.5,62,62
+401820782,Notre Dame,Stanford,False,304,0,0,0,0.8,63,62.3,78,78,63,63.0,86,86
+401820783,Pittsburgh,Florida State,False,320,0,0,0,1.2,65,65.5,74,74,65,64.7,75,75
+401820784,SMU,Miami,False,326,0,0,0,0.8,69,68.8,69,69,69,68.9,77,77
+401820785,Virginia,Wake Forest,False,336,0,0,0,0.9,70,66.1,75,75,68,68.6,70,70
+401820786,Virginia Tech,Boston College,False,305,0,0,0,1.2,67,66.9,72,72,66,64.4,63,63
+401820787,Clemson,Georgia Tech,False,326,0,0,0,1.0,66,65.4,79,79,66,65.2,76,76
+401820788,Duke,North Carolina,False,311,0,0,0,0.8,65,65.6,76,76,64,63.8,61,61
+401820789,Florida State,SMU,False,357,0,0,0,0.8,69,73.6,91,91,69,72.5,78,78
+401820790,Miami,Louisville,False,296,0,0,0,0.8,64,64.1,89,89,65,64.2,92,92
+401820791,NC State,Stanford,False,336,0,0,0,1.3,69,70.0,84,84,67,65.8,85,85
+401820792,Syracuse,Pittsburgh,False,330,0,0,0,1.0,70,67.5,69,69,68,67.8,71,71
+401820793,Boston College,Notre Dame,False,379,0,0,0,0.7,77,73.0,77,77,76,75.2,69,69
+401820794,Virginia,Virginia Tech,False,324,0,0,0,0.9,67,65.5,76,76,67,66.0,72,72
+401820795,Wake Forest,California,False,366,0,0,0,1.0,72,72.4,80,80,71,71.3,73,73
+401851170,Stanford,Pittsburgh,True,294,0,0,0,0.9,57,57.6,63,63,58,59.0,64,64
+401851171,SMU,Syracuse,True,311,0,0,0,1.1,68,64.5,86,86,68,67.1,69,69
+401851172,Virginia Tech,Wake Forest,True,377,0,0,0,0.9,75,73.9,89,89,76,74.2,95,95
+401851173,NC State,Pittsburgh,True,288,0,0,0,1.2,64,64.9,98,98,65,65.0,88,88
+401851174,Louisville,SMU,True,296,0,0,0,1.2,63,61.8,62,62,62,60.3,58,58
+401851175,Florida State,California,True,331,0,0,0,1.1,69,69.4,95,95,70,68.6,89,89
+401851176,Clemson,Wake Forest,True,299,0,0,0,0.9,60,57.6,71,71,62,60.7,62,62
+401851177,Virginia,NC State,True,328,0,0,0,0.8,69,68.2,81,81,68,67.6,74,74
+401851178,Miami,Louisville,True,342,0,0,0,1.1,68,67.8,78,78,68,67.5,73,73
+401851179,Duke,Florida State,True,345,0,0,0,1.2,68,67.1,80,80,68,65.9,79,79
+401851180,North Carolina,Clemson,True,319,0,0,0,0.8,70,67.5,79,79,69,69.1,80,80
+401851181,Virginia,Miami,True,296,0,0,0,1.4,62,62.3,84,84,62,61.6,62,62
+401851182,Duke,Clemson,True,313,0,0,0,0.7,64,61.7,73,73,63,63.1,61,61
+401851183,Duke,Virginia,True,325,0,0,0,1.0,63,62.8,74,74,64,63.0,70,70
